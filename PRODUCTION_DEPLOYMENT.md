@@ -13,8 +13,15 @@ checks; passing a JavaScript bundle does not prove an APK works on a phone.
 
 Verified locally during the repair: Expo Doctor passed 18/18 checks, TypeScript
 passed, lint had zero errors (129 existing warnings), the Android Hermes bundle
-exported, a clean `npm ci` succeeded, and Android prebuild completed in a temporary copy. Native Gradle
-compilation and installed-APK phone tests are still pending.
+exported, a clean `npm ci` succeeded, and Android prebuild completed in a temporary
+copy. [GitHub validation](https://github.com/JadedLegend/PDAOK/actions/runs/44180477145)
+also passed from a clean Linux runner on commit `4a40f0b`.
+
+The first preview build reached signing, but the current Expo project has no
+saved Android keystore. An update to an existing APK needs its original signing
+key; a new key can be generated for fresh installations. No APK has been
+submitted or produced at this checkpoint. Native Gradle compilation and
+installed-APK phone tests are still pending.
 
 The earlier closing note in FINAL.md predates the AI Connection settings and
 latest widget persistence changes. AI settings now support OpenRouter and OpenAI
