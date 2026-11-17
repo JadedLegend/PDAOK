@@ -22,16 +22,14 @@ project. Keep that key for updates signed by this project; it does not replace
 the key required to update an older APK signed elsewhere.
 
 The [first preview APK build](https://expo.dev/accounts/mistree33/projects/pdaok/builds/601b6f59-c761-48bb-906b-69504343cc46)
-was submitted from commit `a3d4de4`. At this checkpoint it is still in Expo's
-queue after 22 minutes, with no APK produced. Native Gradle compilation and
-installed-APK phone tests are still pending.
+completed successfully on November 17, 2026, from commit `a3d4de4` (version
+`1.0.0`, Android version code `1`). Native Android compilation passed.
+Installed-APK phone tests are still pending.
 
-The user prefers a local route over waiting for the cloud queue. This Windows
-computer currently has no detected Java or Android SDK installation. Local
-Android development uses `npx expo run:android` after those tools are configured;
-Expo Go cannot load the Quip widget's custom native module. EAS local builds
-are not natively supported on Windows. The cloud build remains submitted and
-can be checked at the link above.
+Local Windows build tools are now installed and `local-expo-build doctor` passes
+all Android checks. The local signing certificate matches the current Expo
+signing key. Only readiness checks and a dry run were performed during local
+setup; no additional APK build was started.
 
 The earlier closing note in FINAL.md predates the AI Connection settings and
 latest widget persistence changes. AI settings now support OpenRouter and OpenAI
@@ -45,7 +43,9 @@ Keep these values when building an update for existing installations:
 - Expo project: `fc5d8ae7-f515-4e81-8ff9-26afbb56851b` (`@mistree33/pdaok`)
 - Git repository: `JadedLegend/PDAOK`
 - Deep-link scheme: `pdaok`
-- App version: `1.0.0`; Android version code: `1`
+
+Working version numbers are in app.json and package.json. The generated local
+build pipeline bumps versions when an actual build is requested.
 
 Use the existing Android signing key too. A different signing key cannot update
 an existing installation. Journal data lives in device AsyncStorage; there is
@@ -53,6 +53,36 @@ currently no in-app export/import feature. Keep the existing installation while
 checking the update path. An APK has its own storage, separate from Expo Go.
 
 ## Before building
+
+### Local Windows tools
+
+This computer now has Temurin JDK 17, Android command-line tools, SDK platform 36,
+Build Tools 36.0.0, Platform Tools, NDK 27.1.12297006, and CMake 3.22.1.
+`JAVA_HOME`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and the user PATH are configured.
+Close and reopen the terminal to pick up the new environment, then check:
+
+```bash
+npx local-expo-build doctor
+```
+
+The scaffolded build helpers live in scripts/. When ready to make a local APK:
+
+```bash
+npm run build:android:apk
+```
+
+This runs a real release build and bumps the app version. For a preview of the
+steps without changing versions or building:
+
+```bash
+npm run build:android:apk -- --dry-run --no-clean
+```
+
+Local Android development also supports `npx expo run:android`. The
+`local-expo-build` helper uses Gradle directly on Windows; it is separate from
+`eas build --local`, which is not natively supported on Windows.
+
+### Source checks
 
 Use Node.js 22 LTS and the committed npm lockfile:
 

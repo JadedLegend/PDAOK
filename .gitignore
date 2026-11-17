@@ -46,3 +46,7 @@ app-example
 .env 
 .idea/ 
 npx 
+
+# local-expo-build
+keystore.properties
+credentials.json

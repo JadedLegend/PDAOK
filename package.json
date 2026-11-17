@@ -1,7 +1,7 @@
 {
   "name": "pda-ok",
   "main": "./index",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
@@ -9,7 +9,9 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:android:apk": "node scripts/build.js apk",
+    "build:android:aab": "node scripts/build.js aab"
   },
   "dependencies": {
     "@expo-google-fonts/oleo-script": "^0.4.1",
