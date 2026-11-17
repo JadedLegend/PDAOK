@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "PDA.OK",
-    "slug": "pda-ok",
+    "slug": "pdaok",
+    "owner": "mistree33",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -79,7 +80,7 @@
       "EXPO_PUBLIC_ANALYSIS_URL": "",
       "EXPO_PUBLIC_GEMINI_API_KEY": "",
       "eas": {
-        "projectId": "8ee41b0c-cac2-4fd3-a68b-dac31cbe0c53"
+        "projectId": "fc5d8ae7-f515-4e81-8ff9-26afbb56851b"
       }
     }
   }

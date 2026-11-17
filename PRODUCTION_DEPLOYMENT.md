@@ -13,7 +13,7 @@ checks; passing a JavaScript bundle does not prove an APK works on a phone.
 
 Verified locally during the repair: Expo Doctor passed 18/18 checks, TypeScript
 passed, lint had zero errors (129 existing warnings), the Android Hermes bundle
-exported, and Android prebuild completed in a temporary copy. Native Gradle
+exported, a clean `npm ci` succeeded, and Android prebuild completed in a temporary copy. Native Gradle
 compilation and installed-APK phone tests are still pending.
 
 The earlier closing note in FINAL.md predates the AI Connection settings and
@@ -25,7 +25,8 @@ with a key entered inside the app; no developer API key needs to be bundled.
 Keep these values when building an update for existing installations:
 
 - Android package: `com.michaelmistree.pdataskapp`
-- Expo project: `8ee41b0c-cac2-4fd3-a68b-dac31cbe0c53`
+- Expo project: `fc5d8ae7-f515-4e81-8ff9-26afbb56851b` (`@mistree33/pdaok`)
+- Git repository: `JadedLegend/PDAOK`
 - Deep-link scheme: `pdaok`
 - App version: `1.0.0`; Android version code: `1`
 
@@ -48,10 +49,14 @@ npx expo prebuild --platform android --no-install
 npx expo export --platform android --output-dir dist
 ```
 
-The first repair review found the computer logged into an Expo account without
-access to the linked project, and no `EXPO_TOKEN` secret in this GitHub repository.
-Access to that existing project must be restored before a cloud APK can be built.
-Do not replace its project ID to work around an account error.
+The checkout originally pointed to the retired `GenuineJaded/PDAOK` Git repository
+and an inaccessible Expo project. The user confirmed that `JadedLegend/PDAOK`
+and the `mistree33` Expo account are current. The Git origin and app config now
+point to those existing destinations; no new Expo project was created.
+
+The local Expo session has access to `@mistree33/pdaok`. There is currently no
+`EXPO_TOKEN` secret in the current GitHub repository, so local EAS builds can
+use that login while GitHub APK builds need the token setup below.
 
 Check the active account and project:
 
@@ -62,9 +67,9 @@ npx eas-cli@27.10.0 project:info
 
 If access is denied, use `npx eas-cli@27.10.0 login` to sign into the account that
 owns the original project, or have that owner grant the current account access.
-Passwords and tokens must never be put into source files. Login details were
-removed from the old GitHub workflow during this repair; the exposed password
-still needs rotating because removing it does not erase Git history.
+Passwords and tokens must never be put into source files. Legacy login details
+were removed from the GitHub workflow during this repair. If that old password
+is still used anywhere, rotate it; removal does not erase Git history.
 
 ## Make a standalone APK
 
@@ -84,14 +89,14 @@ The workflow is `.github/workflows/build-android.yml`.
 
 1. Generate an Expo access token for an account authorized on the existing project.
 2. Add it as the repository Actions secret `EXPO_TOKEN`. For example, run
-   `gh secret set EXPO_TOKEN --repo GenuineJaded/PDAOK` and enter the token privately.
+   `gh secret set EXPO_TOKEN --repo JadedLegend/PDAOK` and enter the token privately.
 3. Ensure the original Android signing credentials are configured in that Expo
    project. A non-interactive CI run cannot answer first-time credential prompts.
 4. In GitHub Actions, open **Android checks and APK**, then select **Run workflow**
    on `main`. Command-line equivalent:
 
    ```bash
-   gh workflow run build-android.yml --repo GenuineJaded/PDAOK --ref main
+   gh workflow run build-android.yml --repo JadedLegend/PDAOK --ref main
    ```
 
 5. After validation and the EAS build succeed, download the **PDA.OK-android-apk**

@@ -100,7 +100,7 @@ app/
 
 ### Installation
 ```bash
-git clone https://github.com/GenuineJaded/PDAOK.git
+git clone https://github.com/JadedLegend/PDAOK.git
 cd PDAOK
 npm ci
 ```
