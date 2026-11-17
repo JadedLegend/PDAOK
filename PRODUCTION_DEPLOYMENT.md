@@ -17,11 +17,21 @@ exported, a clean `npm ci` succeeded, and Android prebuild completed in a tempor
 copy. [GitHub validation](https://github.com/JadedLegend/PDAOK/actions/runs/44180477145)
 also passed from a clean Linux runner on commit `4a40f0b`.
 
-The first preview build reached signing, but the current Expo project has no
-saved Android keystore. An update to an existing APK needs its original signing
-key; a new key can be generated for fresh installations. No APK has been
-submitted or produced at this checkpoint. Native Gradle compilation and
+An Android signing key has now been generated and saved in the current Expo
+project. Keep that key for updates signed by this project; it does not replace
+the key required to update an older APK signed elsewhere.
+
+The [first preview APK build](https://expo.dev/accounts/mistree33/projects/pdaok/builds/601b6f59-c761-48bb-906b-69504343cc46)
+was submitted from commit `a3d4de4`. At this checkpoint it is still in Expo's
+queue after 22 minutes, with no APK produced. Native Gradle compilation and
 installed-APK phone tests are still pending.
+
+The user prefers a local route over waiting for the cloud queue. This Windows
+computer currently has no detected Java or Android SDK installation. Local
+Android development uses `npx expo run:android` after those tools are configured;
+Expo Go cannot load the Quip widget's custom native module. EAS local builds
+are not natively supported on Windows. The cloud build remains submitted and
+can be checked at the link above.
 
 The earlier closing note in FINAL.md predates the AI Connection settings and
 latest widget persistence changes. AI settings now support OpenRouter and OpenAI
